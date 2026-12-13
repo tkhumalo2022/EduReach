@@ -9,6 +9,7 @@
   const passwordInput = document.querySelector("#admin-password");
   const passwordToggle = document.querySelector("[data-password-toggle]");
   const logoutButton = document.querySelector("[data-logout]");
+  const logoutMessage = document.querySelector("[data-logout-message]");
   const refreshButton = document.querySelector("[data-refresh-content]");
   const recentList = document.querySelector("[data-recent-list]");
   const contentCount = document.querySelector("[data-content-count]");
@@ -39,8 +40,8 @@
       setLoginMessage("Enter your admin email and password.", true);
       return;
     }
-    if (password.length < 6 || !/[^A-Za-z0-9\s]/u.test(password)) {
-      setLoginMessage("Use at least 6 characters and one special character (such as ! or @).", true);
+    if (totpCode && !/^[0-9]{6}$/u.test(totpCode)) {
+      setLoginMessage("Enter the six-digit code from your authenticator.", true);
       return;
     }
 
@@ -73,15 +74,21 @@
 
   logoutButton?.addEventListener("click", async () => {
     logoutButton.disabled = true;
+    if (logoutMessage) logoutMessage.textContent = "";
     try {
-      await fetch("/api/admin/logout", {
+      const response = await fetch("/api/admin/logout", {
         method: "POST",
         credentials: "same-origin",
         headers: session?.csrfToken ? { "x-edureach-csrf": session.csrfToken } : {}
       });
-    } finally {
+      const data = await response.json();
+      if (!response.ok || data?.ok !== true) throw new Error("Sign-out was not confirmed");
       session = null;
+      setLoginMessage("You have signed out.");
       showLogin();
+    } catch {
+      if (logoutMessage) logoutMessage.textContent = "Sign-out could not be confirmed. Try again before leaving a shared device.";
+    } finally {
       logoutButton.disabled = false;
     }
   });
@@ -93,6 +100,7 @@
 
   async function initialise() {
     loginView.setAttribute("aria-busy", "true");
+    loginButton.disabled = true;
 
     try {
       const response = await fetch("/api/admin/session", {
@@ -106,11 +114,13 @@
         showDashboard(session);
       } else {
         showLogin();
+        if (response.status !== 401) setLoginMessage("Your session could not be checked. Try signing in again.", true);
       }
     } catch {
       showLogin();
-      setLoginMessage("Sign in to open the admin workspace.");
+      setLoginMessage("The admin service could not be reached. Try signing in again.", true);
     } finally {
+      loginButton.disabled = false;
       loginView.removeAttribute("aria-busy");
     }
   }
@@ -202,7 +212,12 @@
         credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" }
       });
       const data = await response.json();
-      if (response.status === 401) { showLogin(); return; }
+      if (response.status === 401) {
+        session = null;
+        setLoginMessage("Your session has ended. Sign in again to continue.");
+        showLogin();
+        return;
+      }
       if (!response.ok || !data.connected || !data.report) {
         insightNote.textContent = data.message || "Google Analytics is not connected yet. No visitor totals are available.";
         document.querySelector("[data-insights-pages]").textContent = "No verified page traffic yet.";

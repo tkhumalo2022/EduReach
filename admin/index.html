@@ -48,7 +48,7 @@
           <h2 id="login-title">Welcome back</h2>
           <p class="login-intro">Sign in to continue to the EduReach publishing workspace.</p>
 
-          <form class="login-form" data-login-form novalidate>
+          <form class="login-form" data-login-form method="post" action="/api/admin/login" novalidate>
             <label for="admin-email">Admin email</label>
             <input
               id="admin-email"
@@ -72,11 +72,8 @@
               type="password"
               autocomplete="current-password"
               placeholder="Enter your password"
-              minlength="6"
-              aria-describedby="admin-password-hint"
               required
             />
-            <p class="password-hint" id="admin-password-hint">6+ characters with at least one special character (such as ! or @).</p>
 
             <details class="totp-details">
               <summary>Use an authenticator code (if enabled)</summary>
@@ -89,11 +86,12 @@
 
             <p class="form-message" data-login-message role="status" aria-live="polite"></p>
 
-            <button class="primary-button login-button" type="submit" data-login-button>
+            <button class="primary-button login-button" type="submit" data-login-button disabled>
               <span>Sign in securely</span>
               <span aria-hidden="true">→</span>
             </button>
           </form>
+          <noscript><p>Enable JavaScript to sign in to the admin workspace.</p></noscript>
 
           <div class="security-note">
             <span aria-hidden="true">✓</span>
@@ -114,6 +112,7 @@
           <span class="secure-pill"><i aria-hidden="true"></i> Secure session</span>
           <a class="secondary-button" href="/" target="_blank" rel="noopener">View website</a>
           <button class="ghost-button" type="button" data-logout>Sign out</button>
+          <p class="form-message is-error" role="status" data-logout-message></p>
         </div>
       </header>
 
