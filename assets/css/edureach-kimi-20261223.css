@@ -118,3 +118,15 @@ html[data-hc-site="edureach"] .edu-chapters .hero h1{max-width:12ch;font-size:cl
  .button,.value-card,.service-card,.proof-card,.resource-card,.pilot-timeline li{transition:none!important;transform:none!important}
 }
 
+
+.edu-chapters .edu-learning-film{background:#e8eef5;border-top:1px solid var(--edu-line);padding:clamp(2.75rem,7vw,5.5rem) 0}
+.edu-learning-film-grid{display:grid;grid-template-columns:minmax(250px,0.82fr) minmax(0,1.18fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.edu-learning-film-copy{max-width:510px}
+.edu-learning-film-copy h2{margin:.75rem 0 1rem;color:var(--edu-navy)}
+.edu-learning-film-copy p:not(.eyebrow){color:var(--edu-ink)}
+.edu-learning-film-copy .button{margin-top:1.2rem;align-self:flex-start}
+.edu-learning-film-media{margin:0;min-width:0;padding:0}
+.edu-learning-film-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#102640;border:1px solid #adc1d0;border-radius:16px 4px 16px 4px;box-shadow:0 13px 36px rgba(14,39,67,.13)}
+.edu-learning-film-media figcaption{font-size:.85rem;line-height:1.5;color:var(--edu-muted);margin:.9rem 0 0}
+@media(max-width:899px){.edu-learning-film-grid{grid-template-columns:1fr;gap:1.5rem}.edu-learning-film-copy{max-width:680px}.edu-learning-film-copy .button{min-height:48px}}
+@media(max-width:420px){.edu-learning-film-copy .button{width:100%}.edu-learning-film-media video{border-radius:10px 3px 10px 3px}}
