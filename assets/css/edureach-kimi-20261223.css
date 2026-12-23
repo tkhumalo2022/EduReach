@@ -1,0 +1,120 @@
+/* Original education design inspired by GetLayers Kimi's layered chapters.
+   No template source, external scripts, or copying of protected media. */
+:root{
+  --edu-navy:#092e5b;--edu-ink:#112842;--edu-muted:#415b73;--edu-blue:#063b82;--edu-gold:#f0c85a;
+  --edu-paper:#f5f7fa;--edu-light:#e8eef5;--edu-line:#c6d3df;--edu-white:#fff;
+  --ink:var(--edu-ink);--muted:var(--edu-muted);--blue:var(--edu-blue);--blue-dark:var(--edu-navy);
+  --gold:var(--edu-gold);--teal:#176b6b;--border:var(--edu-line);--radius:10px;
+  --shadow:0 15px 34px rgba(14,39,67,.09);--container:1240px;
+}
+body{font-family:"Segoe UI",Aptos,Arial,sans-serif;color:var(--edu-ink);background:var(--edu-paper)}
+h1,h2,h3{letter-spacing:-.035em}
+html[data-hc-site="edureach"] :is(h1,h2),.cms-page h1,.cms-page h2{font-family:"Segoe UI",Aptos,Arial,sans-serif;font-weight:780;line-height:1.1;letter-spacing:-.045em;text-wrap:balance}
+html[data-hc-site="edureach"] .eyebrow{font-size:.76rem!important;letter-spacing:.105em;text-transform:uppercase;color:#176b6b;line-height:1.4}
+html[data-hc-site="edureach"] :is(.section-blue,.cta-section) .eyebrow{color:var(--edu-gold)}
+h2{font-size:clamp(1.9rem,3.5vw,3rem)}
+p,dd{line-height:1.72}
+.site-header{background:#fff;box-shadow:none;border-bottom:1px solid #d6e0e9;backdrop-filter:none}
+.header-inner{gap:clamp(.65rem,1.5vw,1.3rem)}
+.brand img{max-height:62px}
+.primary-nav a{font-weight:650}
+.primary-nav a.button-primary{background:var(--edu-navy);color:#fff}
+.primary-nav> a:not(.button){border-radius:5px}
+.button{border-radius:7px;box-shadow:none;font-weight:750;min-height:48px}
+.button:hover{transform:translateY(-2px)}
+.button-primary,.button-primary:hover{background:var(--edu-navy);color:#fff}
+.button-gold{background:var(--edu-gold);color:#142944;box-shadow:none}
+.button-glass{background:transparent;color:#fff;border-color:rgba(255,255,255,.66);backdrop-filter:none}
+:focus-visible{outline:3px solid #166b81;outline-offset:4px}
+html[data-hc-site="edureach"] :is(.hero,.section-blue,.cta-section,.site-footer) :is(a,button,input,select,textarea):focus-visible{outline-color:#f0c85a!important}
+
+/* The cover is a split editorial composition, with the photograph as an
+   independent visual layer rather than a full-screen text overlay. */
+.edu-chapters .hero{display:grid;isolation:isolate;grid-template-columns:minmax(0,1fr) minmax(0,.84fr);min-height:clamp(630px,78vh,800px);padding:clamp(2rem,5vw,4.8rem) max(1rem,calc((100vw - 1240px)/2));gap:clamp(1.3rem,4vw,4rem);align-items:center;overflow:hidden;background:linear-gradient(145deg,#092e5b,#061b36);border:0}
+.edu-chapters .hero .hero-image{position:relative;inset:auto;grid-column:2;grid-row:1;width:100%;height:clamp(460px,62vw,620px);max-height:68vh;object-fit:cover;object-position:center;border-radius:2.2rem .3rem 2.2rem .3rem;outline:1px solid rgba(255,255,255,.34);outline-offset:8px;z-index:1}
+.edu-chapters .hero-scrim{inset:0;z-index:-1;opacity:1;background:linear-gradient(124deg,transparent 58%,rgba(240,200,90,.09) 58.2%,transparent 58.4%),linear-gradient(90deg,#092e5b,#061b36)}
+.edu-chapters .hero-inner{grid-column:1;grid-row:1;width:100%;max-width:100%;margin:0;padding:3rem 0;z-index:2}
+html[data-hc-site="edureach"] .edu-chapters .hero .eyebrow{color:var(--edu-gold)}
+html[data-hc-site="edureach"] .edu-chapters .hero h1{max-width:12ch;font-size:clamp(2.7rem,5.6vw,5.35rem);line-height:1.02;letter-spacing:-.058em;color:#fff;overflow-wrap:normal;text-wrap:balance}
+.edu-chapters .hero-intro{font-size:clamp(1rem,1.5vw,1.14rem);max-width:52ch;color:#e3edf7;line-height:1.65}
+.edu-chapters .hero-actions{align-items:stretch;gap:.7rem}
+.edu-cover-index{position:absolute;z-index:3;right:max(1rem,calc((100vw - 1240px)/2));bottom:1.2rem;display:flex;align-items:center;gap:.65rem;color:#e1edf6;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+.edu-cover-index span:first-child{color:var(--edu-gold);font-weight:800;font-size:1.15rem}
+.edu-cover-index::before{content:"";width:3rem;height:1px;background:#e0bd55}
+
+/* Chapter stacking: compact structural bands and crisp borders instead of
+   many identical hovering cards. The original section labels remain intact. */
+.edu-chapters .section{position:relative;padding:clamp(3.5rem,7vw,6.5rem) 0}
+.edu-chapters .section-heading{text-align:left;margin-left:0;max-width:780px}
+.edu-chapters .section-heading p{margin-left:0}
+.edu-chapters :is(.story,.mission,.choose,.philosophy){background:#fff;border-top:1px solid var(--edu-line)}
+.edu-chapters :is(.services,.pilot,.resources){background:var(--edu-paper);border-top:1px solid var(--edu-line)}
+.edu-chapters .section-blue{background:var(--edu-navy)}
+.edu-chapters #vision{background:var(--edu-navy)}
+.edu-chapters .story-media{min-height:360px}
+.edu-chapters .story-media img{max-height:570px;border-radius:.3rem 1.8rem .3rem 1.8rem;box-shadow:none;border:1px solid #ced9e3}
+.edu-chapters .media-note{max-width:min(330px,calc(100% - 2rem));background:#fff;color:var(--edu-blue);border:0;border-left:5px solid var(--edu-gold);border-radius:4px;box-shadow:0 10px 22px rgba(9,46,91,.15)}
+.edu-chapters .founder-photo{border:1px solid rgba(255,255,255,.4);border-radius:1.8rem .3rem 1.8rem .3rem;min-height:360px}
+.edu-chapters .founder-image{object-position:center top}
+.edu-chapters .founder-content{background:transparent;border:0;border-left:1px solid rgba(255,255,255,.32);border-radius:0;box-shadow:none;padding:clamp(1.25rem,3vw,2.4rem)}
+.edu-chapters .founder-fields dd{color:#e2edf6}
+.edu-chapters :is(.value-card,.service-card,.proof-card,.resource-card,.mission-priority,.pilot-timeline li,.cms-card){border-radius:var(--radius);box-shadow:none;border:1px solid var(--edu-line);background:#fff;min-width:0}
+.edu-chapters :is(.value-card,.service-card,.proof-card,.resource-card,.mission-priority){min-height:0;padding:clamp(1.25rem,2.2vw,1.8rem)}
+.edu-chapters .service-card::before{height:3px;background:var(--edu-gold)}
+.edu-chapters .service-card span,.edu-chapters .pilot-timeline span{border-radius:4px;background:var(--edu-navy);color:#fff;font-size:.85rem}
+.edu-chapters .philosophy-grid .value-card{border-top:3px solid #176b6b}
+.edu-chapters .pilot-timeline li{border-left:3px solid var(--edu-blue)}
+.edu-chapters .cta-section{min-height:430px;background:var(--edu-navy)}
+.edu-chapters .cta-scrim{background:linear-gradient(90deg,rgba(6,27,54,.98) 0%,rgba(6,27,54,.88) 55%,rgba(6,27,54,.58) 100%)}
+.edu-chapters .contact{background:#fff}
+.edu-chapters .contact-form{border:1px solid var(--edu-line);box-shadow:none;border-radius:var(--radius)}
+.edu-chapters .contact-detail{box-shadow:none;background:var(--edu-paper);border-left-color:var(--edu-blue)}
+.edu-chapters .follow-section{background:var(--edu-paper);padding-top:2.5rem}
+.site-footer{background:#071d36;border-top:4px solid var(--edu-gold)}
+.site-footer .footer-links h2{font-size:1rem;color:#fff;letter-spacing:.025em;font-family:inherit}
+.site-footer .footer-bottom{border-color:rgba(255,255,255,.23)}
+.site-footer :is(.footer-brand p,.footer-links a,.footer-bottom a){color:#dce7f2}
+
+/* Related listing, detail and commerce screens keep every CMS, cart and
+   checkout selector but share the same editorial palette and spacing. */
+.cms-page{background:var(--edu-paper)}
+.cms-page .site-header{background:#fff}
+.cms-page .cms-listing-page,.cms-page .cms-detail-page{background:var(--edu-paper);padding-block:clamp(2rem,5vw,4.5rem)}
+.cms-page .cms-listing-page .section-heading,.cms-page .cms-detail-page .section-heading{margin-left:0;text-align:left;max-width:820px;border-bottom:1px solid var(--edu-line);padding-bottom:1.25rem}
+.cms-page .cms-listing-page h1,.cms-page .cms-detail-page h1{font-size:clamp(2.2rem,5vw,4.1rem);color:var(--edu-navy)}
+.cms-page .cms-card,.cms-page .cms-detail-card,.cms-page .cms-toolbar{min-width:0;border-radius:var(--radius);box-shadow:none;border:1px solid var(--edu-line)}
+.cms-page .cms-card h3{color:var(--edu-navy);font-size:1.25rem}
+.cms-page .cms-card-image,.cms-page .cms-detail-image{border-radius:7px}
+.cms-page :is(input,select,textarea),.contact-form :is(input,select,textarea){border-color:#8ca2b6;color:var(--edu-ink)}
+.cms-page .cms-card-actions .button{min-height:44px}
+@media(min-width:900px){
+ .edu-chapters .story-grid,.edu-chapters .founder-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,5rem)}
+ .edu-chapters .founder-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+ .edu-chapters .story-grid{align-items:center}
+ .edu-chapters .section-heading-left{text-align:left}
+}
+@media(max-width:899px){
+ .edu-chapters .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding:2.6rem 1rem 3.1rem;gap:1.75rem}
+ .edu-chapters .hero-inner{grid-column:1;grid-row:1;padding:0;width:min(100%,730px);margin-inline:auto}
+ .edu-chapters .hero .hero-image{grid-column:1;grid-row:2;width:min(calc(100% - 1rem),730px);margin:auto;height:clamp(240px,55vw,380px);max-height:none;object-position:center 38%;outline-offset:5px;border-radius:1.2rem .25rem 1.2rem .25rem}
+ html[data-hc-site="edureach"] .edu-chapters .hero h1{font-size:clamp(2.65rem,8vw,4.3rem);max-width:14ch}
+ .edu-cover-index{right:1rem;bottom:.9rem}
+ .edu-chapters .founder-content{border-left:0;border-top:1px solid rgba(255,255,255,.32);padding-inline:0}
+ .edu-chapters .story-media{min-height:0}
+ .edu-chapters .story-media img{height:380px;max-height:none}
+}
+@media(max-width:480px){
+ .edu-chapters .hero{padding:2rem 1rem 3rem}
+ html[data-hc-site="edureach"] .edu-chapters .hero h1{font-size:clamp(2.35rem,8.7vw,3rem);letter-spacing:-.045em}
+ .edu-chapters .hero-actions .button{flex:1 1 100%}
+ .edu-chapters .founder-photo{min-height:0}
+ .edu-chapters .founder-image{height:auto;min-height:0}
+ .edu-chapters .story-media img{height:340px}
+ .edu-cover-index::before{width:1.5rem}
+ .cms-page .cms-toolbar-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ .button,.value-card,.service-card,.proof-card,.resource-card,.pilot-timeline li{transition:none!important;transform:none!important}
+}
+

@@ -1,0 +1,28 @@
+/* EduReach chapter-style visual refresh; authentication and data unchanged. */
+:root{
+ --ink:#112842;--muted:#415b73;--blue:#063b82;--blue-dark:#092e5b;
+ --gold:#f0c85a;--surface:#f5f7fa;--border:#c6d3df;--radius-sm:7px;--radius-md:10px;--radius-lg:14px;
+ --shadow:0 15px 34px rgba(14,39,67,.09)
+}
+body{font-family:"Segoe UI",Aptos,Arial,sans-serif;background:var(--surface)}
+.brand-panel{background:linear-gradient(145deg,#092e5b,#061b36)}
+.brand-panel::before,.brand-panel::after{border-radius:8px;transform:rotate(-24deg);border-color:rgba(240,200,90,.30)}
+.brand-copy h1{font-family:"Segoe UI",Aptos,Arial,sans-serif;letter-spacing:-.04em;font-weight:760;color:#fff;line-height:1.08}
+.brand-copy .eyebrow{color:var(--gold)}
+.brand-copy>p:last-child,.workflow-list small,.brand-footnote{color:#e2edf6}
+.workflow-list li{border-radius:7px;border-color:rgba(255,255,255,.28)}
+.workflow-list li>span{border-radius:4px;color:#112842;background:var(--gold)}
+.login-panel{background:#f5f7fa}
+.login-card{padding:clamp(1.2rem,3vw,2.2rem);border:1px solid var(--border);border-top:4px solid var(--gold);border-radius:11px;background:white;box-shadow:none;max-width:460px}
+.login-card h2{color:var(--blue-dark);font-weight:780}
+.primary-button{background:var(--blue-dark);box-shadow:none;min-height:46px}
+.dashboard-header{border-bottom:1px solid var(--border);box-shadow:none}
+.dashboard-sidebar{background:#071d36}
+.dashboard-sidebar nav a:hover,.dashboard-sidebar nav a.active{background:#28496c;color:#fff;border-left:3px solid var(--gold)}
+.sidebar-help p{color:#d9e5f0}
+.status-card,.dashboard-section{border:1px solid var(--border);border-radius:10px;box-shadow:none}
+:focus-visible{outline:3px solid #176b81;outline-offset:3px}
+.brand-panel :focus-visible,.dashboard-sidebar :focus-visible{outline-color:var(--gold)}
+@media(max-width:550px){.login-card{padding:1.2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.primary-button{transition:none!important;transform:none!important}}
+
